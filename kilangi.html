@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahalaxmi Jewellery | Pure Gold & Silver</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --light-gold: #f5e8b0;
+            --dark-gold: #b8941f;
+            --dark-bg: #0a0a0a;
+            --light-bg: #f9f7f2;
+            --text-dark: #222;
+            --text-light: #777;
+            --text-white: #f5f5f5;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        /* Header & Navigation */
+        .header {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+        
+        .logo span {
+            color: var(--text-white);
+        }
+        
+        .nav-links {
+            display: none;
+        }
+        
+        .nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        
+        .nav-icons i {
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-icons i:hover {
+            color: var(--primary-gold);
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: var(--text-white);
+            width: 100%;
+            padding: 0.3rem;
+            outline: none;
+        }
+        
+        .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-white);
+            text-align: center;
+            padding: 4rem 1.5rem;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-gold);
+            color: var(--dark-bg);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Bestsellers Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-gold);
+            margin: 0.5rem auto;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 250px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            max-width: 100%;
+            max-height: 100%;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .current-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--dark-bg);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+        
+        /* Ethos Section */
+        .ethos {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            padding: 5rem 1.5rem;
+            margin: 4rem 0;
+        }
+        
+        .ethos-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .ethos-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-gold);
+        }
+        
+        .ethos-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .ethos-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .ethos-feature i {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--light-gold);
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            opacity: 0.5;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        
+        .customer-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            padding: 4rem 1.5rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo span {
+            color: var(--text-white);
+        }
+        
+        .footer-about {
+            max-width: 400px;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-gold);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-gold);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary-gold);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            opacity: 0.7;
+        }
+        
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .ethos-content {
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .nav-links {
+                display: flex;
+            }
+            
+            .nav-icons {
+                gap: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+        
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .section-padding {
+            padding: 4rem 1.5rem;
+        }
+        
+        .gold-text {
+            color: var(--primary-gold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">Mahalaxmi<span>Jewellery</span></div>
+            
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#">All Jewellery</a></li>
+                    <li><a href="#">Gold</a></li>
+                    <li><a href="#">Silver</a></li>
+                    <li><a href="#">Gifting</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for Earrings...">
+                </div>
+                <i class="far fa-user"></i>
+                <i class="far fa-heart"></i>
+                <i class="fas fa-shopping-bag"></i>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Step into Sparkle – Pure Gold & Silver Await</h1>
+        <p>Because You Deserve to Feel Timeless. Each piece is thoughtfully designed to celebrate your individuality — blending modern elegance with lasting craftsmanship.</p>
+        <a href="#" class="btn">Explore the Elegance</a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container section-padding">
+        <h2 class="section-title">Why Choose Mahalaxmi</h2>
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Timeless Design</h3>
+                <p>Classic designs that never go out of style</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <h3>Lightweight Comfort</h3>
+                <p>Designed for all-day comfort without compromise</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Anti-Fade Polish</h3>
+                <p>Long-lasting shine that resists tarnishing</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-minus"></i>
+                </div>
+                <h3>Modern Minimal</h3>
+                <p>Contemporary designs with clean lines</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section class="container section-padding">
+        <h2 class="section-title">Explore Our Timeless Bestsellers</h2>
+        
+        <div class="categories">
+            <button class="category-btn active">All</button>
+            <button class="category-btn">Rings</button>
+            <button class="category-btn">Earrings</button>
+            <button class="category-btn">Pendants</button>
+            <button class="category-btn">Bracelets</button>
+        </div>
+        
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Using placeholder image -->
+                    <div style="width: 100%; height: 100%; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #ccc;">
+                        <i class="fas fa-gem" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Twisted Petal Gold Bracelet</h3>
+                    <div class="product-price">
+                        <span class="current-price">₹79904</span>
+                        <span class="original-price">₹99904</span>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <div style="width: 100%; height: 100%; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #ccc;">
+                        <i class="fas fa-ring" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Elegant Gold Ring</h3>
+                    <div class="product-price">
+                        <span class="current-price">₹59999</span>
+                        <span class="original-price">₹74999</span>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <div style="width: 100%; height: 100%; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #ccc;">
+                        <i class="fas fa-gem" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Diamond Stud Earrings</h3>
+                    <div class="product-price">
+                        <span class="current-price">₹120999</span>
+                        <span class="original-price">₹149999</span>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <div style="width: 100%; height: 100%; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #ccc;">
+                        <i class="fas fa-necklace" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Silver Pendant Necklace</h3>
+                    <div class="product-price">
+                        <span class="current-price">₹45999</span>
+                        <span class="original-price">₹59999</span>
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethos Section -->
+    <section class="ethos">
+        <div class="ethos-content">
+            <div class="ethos-text">
+                <h2>Every Shape. Every Sparkle.</h2>
+                <p>Every piece we create is a blend of artistry and awareness handcrafted with precision, guided by purpose. From ethically sourced materials to sustainable processes, we believe true beauty shines brightest when it's made responsibly.</p>
+                <a href="#" class="btn mt-2">Know More</a>
+                
+                <div class="ethos-features">
+                    <div class="ethos-feature">
+                        <i class="fas fa-certificate"></i>
+                        <span>925 Sterling Silver</span>
+                    </div>
+                    <div class="ethos-feature">
+                        <i class="far fa-gem"></i>
+                        <span>Certified Diamonds</span>
+                    </div>
+                    <div class="ethos-feature">
+                        <i class="fas fa-leaf"></i>
+                        <span>Ethical Sourcing</span>
+                    </div>
+                    <div class="ethos-feature">
+                        <i class="fas fa-award"></i>
+                        <span>BIS Hallmark</span>
+                    </div>
+                    <div class="ethos-feature">
+                        <i class="fas fa-palette"></i>
+                        <span>Customisable Designs</span>
+                    </div>
+                    <div class="ethos-feature">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Free 15 Days Return & Exchange</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ethos-text">
+                <h2>Not Just A Trend. It's The Future.</h2>
+                <p>Our lab-grown gold and silver jewellery is crafted with the same brilliance and purity as mined metals without the compromise.</p>
+                
+                <div class="mt-2">
+                    <h3 class="mb-1">Gifts That Celebrate Every Moment</h3>
+                    <p>Celebrate their special day with a timeless piece that shines as bright as they do.</p>
+                    <a href="#" class="btn mt-2">Shop Birthday Gifts</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">Voices of Our Happy Customers</h2>
+        <p class="text-center mb-2">Every piece we create carries a story but nothing shines brighter than the words of those who wear them.</p>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"I recently ordered the 'Golden Radiance Hoops' from Kilangi, and I'm absolutely in love! The craftsmanship is stunning, and the shine is just perfect."</p>
+                <p class="customer-name">~ Harshad Mehta</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The quality of Kilangi jewellery is exceptional. My pendant still looks as good as new after a year of regular wear. Highly recommended!"</p>
+                <p class="customer-name">~ Priya Sharma</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Beautiful designs and excellent customer service. I got a customised ring for my anniversary and it was exactly what I wanted."</p>
+                <p class="customer-name">~ Rajesh Kumar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Mahalaxmi<span>Jewellery</span></div>
+                <p class="footer-about-text">Mahalaxmi Jewellery is a premium brand specializing in exquisite silver and gold jewellery. Known for its timeless elegance and fine craftsmanship, Kilangi offers a curated collection of traditional and contemporary designs perfect for every occasion.</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>OUR COLLECTION</h3>
+                    <ul>
+                        <li><a href="#">Rings</a></li>
+                        <li><a href="#">Earrings</a></li>
+                        <li><a href="#">Pendants</a></li>
+                        <li><a href="#">Bracelets</a></li>
+                        <li><a href="#">Necklaces</a></li>
+                        <li><a href="#">Bangles</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>QUICK LINKS</h3>
+                    <ul>
+                        <li><a href="#">All Jewellery</a></li>
+                        <li><a href="#">Gold</a></li>
+                        <li><a href="#">Silver</a></li>
+                        <li><a href="#">Gifting</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>POLICIES</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">FAQ's Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 / Mahalaxmi Jewellery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'block') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'block';
+            }
+        });
+
+        // Category buttons active state
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Add to cart functionality
+        const addToCartBtns = document.querySelectorAll('.add-to-cart');
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productName = this.closest('.product-card').querySelector('.product-name').textContent;
+                alert(`${productName} has been added to your cart!`);
+                
+                // Add animation to cart icon
+                const cartIcon = document.querySelector('.fa-shopping-bag');
+                cartIcon.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartIcon.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Update year in footer
+        document.querySelector('.footer-bottom p').innerHTML = `© ${new Date().getFullYear()} / Kilangi Jewellery. All rights reserved.`;
+    </script>
+</body>
+</html>

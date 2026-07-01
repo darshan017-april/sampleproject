@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="card">"Welcome to Javascript DOM"</h1>
+    <h1 class="card">Full Stack Development in Java</h1>
+    <button onclick="msg();">click me</button>
+    <script>
+
+        function msg()
+        {
+            var result=document.getElementsByClassName("card")
+            result[0].innerHTML="hello Darshan Bhoitesarkar";
+            result[1].style.color="green";
+        }
+    </script>
+
+</body>
+</html>
